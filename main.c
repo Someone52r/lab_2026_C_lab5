@@ -9,7 +9,7 @@ static void printmenu() {
 }
 
 static int nextid(const ItemList* list) {
-    int max;
+    int max = 0;
     for (Item* now = list->first; now; now=now->next){
         if (now->id > max)
             max = now->id;
