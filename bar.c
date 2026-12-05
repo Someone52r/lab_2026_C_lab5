@@ -63,23 +63,23 @@ int editItem (ItemList* list, int id){
     if (!list) return 0;
     Item* now = list->first;
     while (now && now->id != id) now = now->next;
-    if (now = NULL) return 0;
+    if (!now) return 0;
 
     char in[250];
 
     printf("current name: %s\n Enter new name:", now->name);
-    if (scanf(" %29[^n]", in) == 1)strcpy(now->name, in);
+    if (scanf(" %29[^\n]", in) == 1)strcpy(now->name, in);
     
     printf("current description: %s\n Enter new description:", now->description);
-    if (scanf(" %249[^n]", in) == 1)strcpy(now->description, in);
+    if (scanf(" %249[^\n]", in) == 1)strcpy(now->description, in);
 
     printf("current amount: %d\n Enter new amount:", now->amount);
     int am;
     if (scanf(" %d", &am) == 1) now->amount = am;
 
-    printf("current price: %s\n Enter new price:", now->price);
+    printf("current price: %f\n Enter new price:", now->price);
     float pr;
-    if (scanf(" %f", pr) == 1) now->price = pr;
+    if (scanf(" %f", &pr) == 1) now->price = pr;
 
     return 1;    
 }
