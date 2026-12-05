@@ -69,7 +69,7 @@ int main (){
                 printf("id to edit: \n");
                 if (scanf("%d", &id) == 1) {
                     if (!editItem(&list, id))
-                        printf("id %d not found\n");
+                        printf("id %d not found\n", id);
                 }
             }
             break;
