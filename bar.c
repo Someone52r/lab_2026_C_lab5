@@ -166,14 +166,12 @@ void PrintList(const ItemList* list) {
         return;
     }
     printf("\n_________ Bar card _________\n");
-    for (int i = 0; i < list->count; i++) {
-        printf("ID: %d\n", list->first[i].id);
-        printf("Name: %s\n", list->first[i].name);
-        printf("Amount(liters): %d\n", list->first[i].amount);
-        printf("Description: %s\n", list->first[i].description);
-        printf("Price: %f\n", list->first[i].price);
-        //printf("Prise: %f\n", list->first[i].price); //при необходимости расширить вывод
+    for (Item* now = list->first; now != NULL; now = now->next) {
+        printf("ID: %d\n", now->id);
+        printf("Name: %s\n", now->name);
+        printf("Amount(liters): %d\n", now->amount);
+        printf("Description: %s\n", now->description);
+        printf("Price: %f\n", now->price);
         printf("___________________________\n");
     }
 }
-
